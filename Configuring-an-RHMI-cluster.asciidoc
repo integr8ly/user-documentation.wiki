@@ -1,3 +1,5 @@
+
+
 = Cluster backups, upgrades, and maintenance
 
 The rhmi-config CR configures backups and upgrades for RHMI. It can be found
@@ -53,4 +55,23 @@ Having the following scenario:
 The upgrade will be scheduled the next Tuesday at 00:00, **3 days after the upgrade
 was made available**, that is, Tuesday, the 21st of July of 2020, at 00:00
 
-Handling of critical CVEs
+=== Handling of critical CVEs
+Details required in this section
+
+=== Scheduling upgrades in Solution Explorer
+
+NOTE: The notes that are in this section has been taken from unreleased https://marvelapp.com/11dd3484/screen/69915947[Marvel Mocks] and are subject to change. This UI is believed to come in version 2.5.
+
+As a customer administer, Solution Explorer is the expected means for editing the scheduling settings. The setting covered in this section is under the title of `Managed Integration upgrades`. 
+
+This section does not cover the setting of the `Backups` or `Maintenance window` which can be done in the same settings page.
+
+. `New upgrade available as of:` - Shows the date which current release made available. The date and time given should be local to the cluster which is been updated. UTC time is also give.
+. `Apply upgrades` - Is a radio button with two time slots to do the upgrade in. Both slots will provide the date and time for the upgrade in the cluster local timezone as well as UTC time. 
+.. `During the next maintenance window`
+.. `During the following maintenance window` - The following maintenance window should be one week after the `next maintenance window` 
+. `Upgrade release notifications` - When there is a new upgrade available and email is send out to the people stated in this section. Details are still been worked on in this section. One question that has not been answered yet is do the email addresses listed get notified when the upgrade has been completed.
+.. `Default administrator email addresses` - These address would not be customer editable and would be set up cluster creation or added by SRE. (Note to reader: This is a my understanding, it maybe worth following up on this once the UI is along)
+.. `Additional email addresses` - This is where the customer can add extra emails address that will be notified when there is a new upgrade available. (Note to reader: it is my understanding that will be a list separated by commas)
+
+This is then followed by the `save` and `cancel` buttons. These buttons are for the whole page and not jus that section.
