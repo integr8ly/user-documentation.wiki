@@ -75,3 +75,5 @@ This section does not cover the setting of the `Backups` or `Maintenance window`
 .. `Additional email addresses` - This is where the customer can add extra emails address that will be notified when there is a new upgrade available. (Note to reader: it is my understanding that will be a list separated by commas)
 
 This is then followed by the `save` and `cancel` buttons. These buttons are for the whole page and not jus that section.
+
+image::./images/marvel_mock_2020-06-15.png[Mock UI]
