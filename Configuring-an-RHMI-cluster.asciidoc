@@ -21,21 +21,36 @@ what happens, aside from applying CVEs and/or upgrades?
 
 == Scheduling upgrades 
 
-If an upgrade has been scheduled it will be displayed in the `.Status.Upgrade.Scheduled`
-field. The following rules are applied to determine when to schedule an upgrade:
+If an upgrade has been scheduled it will be displayed in the `.Status.Upgrade.Scheduled.For`
+field. The following rules are applied to calculate this date and time, based on
+the fields of the RHMI Config CR:
 
-.Rules for upgrade scheduling
-[options="header"]
+* If the value of `waitForMaintenance` is `false` => `n` days after the upgrade
+  is made available, being `n` the value of `notBeforeDays`
+* If the value of `waitForMaintenance` is `true` => the next maintenance window `n`
+  days after the upgrade is made available, being `n` the value of `notBeforeDays`,
+  and the maintenance window the next day of the week and time specified in `.spec.maintenance.applyFrom`
+
+=== Default
+
+By default, the upgrades will be scheduled in the next maintenance window after
+seven days of the upgrade being available. The values of the upgrade spec are:
+
+* `waitForMaintenance`: `true`
+* `notBeforeDays`: `7`
+
+=== Example
+
+Having the following scenario:
+
 |========================
-| Condition | Upgrade time 
-| `.Spec.Upgrade.AlwaysImmediately` is `true` | As soon as the upgrade is available
-| A value for `.Spec.Upgrade.ApplyOn` is specified | The time specified from `.Spec.Upgrade.ApplyOn` 
-| `.Spec.Upgrade.DuringNextMaintenance` is `true` | The next maintenance window. Displayed in `.Status.Maintenance.ApplyFrom`
-| `.Spec.Maintenance.ApplyFrom` is specified but no upgrade option is specified | The next maintenance window in two weeks time after the upgrade is available
-| No maintenance or upgrade option is specified | Two weeks after the upgrade is available
+| Upgrade made available | Monday, the 13th of July of 2020
+| Value of `notBeforeDays` | 3
+| Value of `waitForMaintenance` | `true`
+| Maintenance window | Tuesdays at 00:00
 |========================
 
-WARNING: By default, no maintenance or upgrade option is specified after installation, so
-the upgrade will be automatically approved two weeks after it has become available.
+The upgrade will be scheduled the next Tuesday at 00:00, **3 days after the upgrade
+was made available**, that is, Tuesday, the 21st of July of 2020, at 00:00
 
 Handling of critical CVEs
