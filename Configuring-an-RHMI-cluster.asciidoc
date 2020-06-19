@@ -5,6 +5,8 @@
 The rhmi-config CR configures backups and upgrades for RHMI. It can be found
 in the `redhat-rhmi-operator` namespace
 
+IMPORTANT: All dates and times used to specified upgrades and maintenance are
+internall stored as UTC (Coordenated Universal Time)
 
 
 == Scheduling backups
